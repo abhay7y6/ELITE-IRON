@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>ELITE IRON FITNESS — Premium Gym</title>
+  <meta name="description" content="Premium gym website with animations and booking (no payments)."/>
+  <style>
+    :root{
+      --bg:#0b0c10;
+      --panel:#101218;
+      --text:#e9ecf1;
+      --muted:#a6adbb;
+      --gold:#f5c542;
+      --gold2:#b68b2d;
+      --line:rgba(255,255,255,.08);
+      --shadow: 0 20px 60px rgba(0,0,0,.55);
+      --radius: 18px;
+      --radius2: 26px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background: radial-gradient(1200px 800px at 10% 0%, rgba(245,197,66,.14), transparent 40%),
+                  radial-gradient(900px 700px at 90% 10%, rgba(245,197,66,.10), transparent 45%),
+                  var(--bg);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+    a{color:inherit}
+    .container{max-width:1200px; margin:0 auto; padding:0 18px}
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(11,12,16,.6);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; text-decoration:none;
+      font-weight:900; letter-spacing:.08em;
+    }
+    .logo{
+      width:38px; height:38px; border-radius:12px;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      display:grid; place-items:center;
+      box-shadow: 0 10px 30px rgba(245,197,66,.25);
+      color:#141414; font-weight:900;
+    }
+    .navlinks{display:flex; gap:18px; align-items:center}
+    .navlinks a{
+      text-decoration:none; font-weight:700; color:var(--muted);
+      padding:10px 10px; border-radius:12px; transition:.2s;
+    }
+    .navlinks a:hover{color:var(--text); background:rgba(255,255,255,.05)}
+    .cta{display:flex; gap:10px; align-items:center;}
+    .btn{
+      border:none; cursor:pointer;
+      padding:11px 14px; border-radius:14px;
+      font-weight:800; letter-spacing:.02em;
+      transition:.2s transform, .2s opacity, .2s background;
+      text-decoration:none;
+      display:inline-flex; align-items:center; gap:10px;
+      user-select:none;
+    }
+    .btn:active{transform:translateY(1px)}
+    .btn-primary{
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color:#141414;
+      box-shadow: 0 16px 45px rgba(245,197,66,.22);
+    }
+    .btn-primary:hover{opacity:.95}
+    .btn-ghost{
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      border:1px solid var(--line);
+    }
+    .btn-ghost:hover{background: rgba(255,255,255,.08)}
+
+    .hero{padding:40px 0 10px}
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.12fr .88fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.04), transparent),
+                  var(--panel);
+      border:1px solid var(--line);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+    }
+    .heroMain{
+      padding:28px;
+      position:relative;
+      overflow:hidden;
+      min-height:460px;
+    }
+    .glow{
+      position:absolute; inset:-120px -120px auto auto;
+      width:420px; height:420px;
+      background: radial-gradient(circle at 30% 30%, rgba(245,197,66,.30), transparent 60%);
+      pointer-events:none;
+    }
+    .tag{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 12px; border-radius:999px;
+      background: rgba(245,197,66,.12);
+      border:1px solid rgba(245,197,66,.25);
+      color: #ffd974;
+      font-weight:900;
+      letter-spacing:.06em;
+      font-size:12px;
+      text-transform:uppercase;
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(34px, 4vw, 58px);
+      line-height:1.02;
+      letter-spacing:-.03em;
+    }
+    .sub{
+      color: var(--muted);
+      font-size: 16px;
+      line-height:1.6;
+      max-width: 54ch;
+    }
+    .heroActions{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+    .trustRow{
+      margin-top:18px;
+      display:flex; gap:14px; flex-wrap:wrap; align-items:center;
+      color:var(--muted); font-weight:700;
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 10px; border-radius:14px;
+      background: rgba(255,255,255,.04);
+      border:1px solid var(--line);
+    }
+
+    .side{padding:18px; display:flex; flex-direction:column; gap:12px}
+    .sideTop{
+      border-radius: var(--radius);
+      overflow:hidden;
+      border:1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.85)),
+        url("https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1400&q=80");
+      background-size:cover;
+      background-position:center;
+      min-height: 260px;
+      position:relative;
+    }
+    .sideTop .badge{
+      position:absolute; left:14px; bottom:14px;
+      padding:10px 12px;
+      border-radius:16px;
+      background: rgba(16,18,24,.72);
+      border:1px solid var(--line);
+      backdrop-filter: blur(8px);
+      font-weight:900;
+    }
+    .sideStats{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:10px;
+    }
+    .stat{
+      padding:14px;
+      border-radius: var(--radius);
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      text-align:left;
+    }
+    .stat .num{font-size:22px; font-weight:1000; color:#fff}
+    .stat .lbl{color:var(--muted); font-weight:800; font-size:12px; margin-top:4px}
+
+    section{padding:56px 0}
+    .sectionHead{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:14px;
+      margin-bottom:16px;
+    }
+    .sectionHead h2{
+      margin:0;
+      font-size: clamp(22px, 2.3vw, 32px);
+      letter-spacing:-.02em;
+    }
+    .sectionHead p{margin:0; color:var(--muted); font-weight:700}
+
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    .feature{
+      padding:18px;
+      border-radius: var(--radius2);
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      box-shadow: 0 16px 40px rgba(0,0,0,.35);
+      transition:.25s transform;
+    }
+    .feature:hover{transform: translateY(-3px)}
+    .feature .ic{
+      width:44px; height:44px; border-radius:16px;
+      background: rgba(245,197,66,.12);
+      border:1px solid rgba(245,197,66,.28);
+      display:grid; place-items:center;
+      font-weight:1000; color:#ffd974;
+    }
+    .feature h3{margin:12px 0 6px}
+    .feature p{margin:0; color:var(--muted); line-height:1.6; font-weight:650}
+
+    .pricing{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+      align-items:stretch;
+    }
+    .priceCard{
+      padding:20px;
+      border-radius: var(--radius2);
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      box-shadow: 0 16px 45px rgba(0,0,0,.4);
+      display:flex; flex-direction:column; gap:12px;
+      transition:.25s transform;
+    }
+    .priceCard:hover{transform:translateY(-3px)}
+    .priceCard.featured{
+      background: linear-gradient(180deg, rgba(245,197,66,.10), rgba(255,255,255,.03));
+      border-color: rgba(245,197,66,.35);
+    }
+    .priceTop{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+    .priceCard h3{margin:0}
+    .price{
+      font-size:38px; font-weight:1100; letter-spacing:-.03em;
+    }
+    .per{color:var(--muted); font-weight:800}
+    ul{margin:0; padding:0 0 0 18px; color:var(--muted); line-height:1.8; font-weight:700}
+    .priceCard .btn{width:100%; justify-content:center}
+
+    .trainerGrid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    .trainer{
+      border-radius: var(--radius2);
+      overflow:hidden;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      box-shadow: 0 18px 50px rgba(0,0,0,.42);
+      transition:.25s transform;
+    }
+    .trainer:hover{transform: translateY(-3px)}
+    .trainer .img{
+      height:220px;
+      background-size:cover;
+      background-position:center;
+      filter:saturate(1.05) contrast(1.05);
+    }
+    .trainer .info{padding:14px}
+    .trainer .name{font-weight:1000}
+    .trainer .role{color:var(--muted); font-weight:800; margin-top:4px}
+
+    .gallery{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:14px;
+    }
+    .g1,.g2,.g3{
+      border-radius: var(--radius2);
+      border:1px solid var(--line);
+      overflow:hidden;
+      background-size:cover;
+      background-position:center;
+      box-shadow: 0 18px 55px rgba(0,0,0,.45);
+      position:relative;
+    }
+    .g1{min-height:360px; background-image:url("https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=1400&q=80")}
+    .g2{min-height:172px; background-image:url("https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1400&q=80")}
+    .g3{min-height:172px; background-image:url("https://images.unsplash.com/photo-1599058917765-a780eda07a3e?auto=format&fit=crop&w=1400&q=80")}
+    .col{display:flex; flex-direction:column; gap:14px}
+    .overlayLabel{
+      position:absolute; left:14px; bottom:14px;
+      padding:10px 12px;
+      border-radius:16px;
+      background: rgba(16,18,24,.70);
+      border:1px solid var(--line);
+      backdrop-filter: blur(8px);
+      font-weight:1000;
+    }
+
+    .testimonials{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    .quote{
+      padding:18px;
+      border-radius: var(--radius2);
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      box-shadow: 0 18px 55px rgba(0,0,0,.42);
+    }
+    .quote p{margin:0; color:var(--text); line-height:1.7; font-weight:750}
+    .quote .by{margin-top:12px; color:var(--muted); font-weight:900}
+
+    .footer{
+      padding:30px 0 70px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+    }
+    .footerRow{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
+    .mini{font-weight:900}
+
+    .floatingBar{
+      position:fixed; left:50%; transform:translateX(-50%);
+      bottom:14px; z-index:60;
+      width:min(860px, calc(100% - 20px));
+      border-radius: 20px;
+      border:1px solid var(--line);
+      background: rgba(16,18,24,.72);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 18px 60px rgba(0,0,0,.65);
+      padding:10px;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+    }
+    .floatingBar .left{display:flex; align-items:center; gap:10px}
+    .dot{
+      width:10px; height:10px; border-radius:999px;
+      background: var(--gold);
+      box-shadow: 0 0 0 6px rgba(245,197,66,.12);
+    }
+    .floatingBar .txt{font-weight:900}
+    .floatingBar .subtxt{color:var(--muted); font-weight:800; font-size:12px}
+
+    .wa{
+      position:fixed; right:18px; bottom:92px; z-index:70;
+      width:54px; height:54px; border-radius:18px;
+      display:grid; place-items:center;
+      background:#25D366;
+      box-shadow: 0 18px 55px rgba(0,0,0,.5);
+      text-decoration:none;
+      font-weight:1000;
+      color:#0b0c10;
+    }
+
+    /* Modal */
+    .modalWrap{
+      position:fixed; inset:0; display:none;
+      background: rgba(0,0,0,.72);
+      backdrop-filter: blur(4px);
+      z-index:90;
+      padding:18px;
+    }
+    .modal{
+      max-width: 820px;
+      margin: 6vh auto 0;
+      border-radius: 24px;
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      box-shadow: 0 28px 90px rgba(0,0,0,.7);
+      overflow:hidden;
+    }
+    .modalHead{
+      padding:14px 16px;
+      display:flex; justify-content:space-between; align-items:center;
+      border-bottom:1px solid var(--line);
+      background: rgba(16,18,24,.65);
+      backdrop-filter: blur(10px);
+    }
+    .modalHead .title{font-weight:1100}
+    .xbtn{
+      width:40px; height:40px; border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      color:var(--text);
+      cursor:pointer;
+      font-weight:1000;
+    }
+    .modalBody{
+      padding:16px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    .panel{
+      border:1px solid var(--line);
+      background: rgba(16,18,24,.55);
+      border-radius: 20px;
+      padding:14px;
+    }
+    label{display:block; font-weight:900; font-size:12px; color:var(--muted); margin:10px 0 6px}
+    input, select, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.35);
+      color:var(--text);
+      outline:none;
+      font-weight:750;
+    }
+    textarea{min-height:92px; resize:vertical}
+    .row2{display:grid; grid-template-columns: 1fr 1fr; gap:10px}
+    .miniNote{color:var(--muted); font-weight:750; font-size:12px; line-height:1.5}
+    .reveal{opacity:0; transform: translateY(16px); transition: .7s ease}
+    .reveal.show{opacity:1; transform: translateY(0)}
+
+    @media (max-width: 980px){
+      .heroGrid{grid-template-columns: 1fr}
+      .grid3,.pricing,.trainerGrid,.testimonials{grid-template-columns: 1fr}
+      .gallery{grid-template-columns: 1fr}
+      .modalBody{grid-template-columns: 1fr}
+      .navlinks{display:none}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAV -->
+  <div class="topbar">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="#top">
+          <div class="logo">E</div>
+          <div>
+            <div style="line-height:1.05">ELITE IRON</div>
+            <div style="font-size:12px; color:var(--muted); font-weight:900; letter-spacing:.08em">FITNESS CLUB</div>
+          </div>
+        </a>
+
+        <div class="navlinks">
+          <a href="#programs">Programs</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#trainers">Trainers</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div class="cta">
+          <a class="btn btn-ghost" href="#pricing">View Plans</a>
+          <button class="btn btn-primary" id="openBookingTop">Book Free Trial</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div id="top" class="hero">
+    <div class="container">
+      <div class="heroGrid">
+        <div class="card heroMain reveal">
+          <div class="glow"></div>
+          <span class="tag">⭐ Premium Gym • Personal Training • Strength</span>
+          <h1>Train Like an Athlete.<br/>Look Like a Legend.</h1>
+          <p class="sub">
+            High-end coaching, modern equipment, and a transformation plan that actually works.
+            Book a free trial session today — limited slots per day.
+          </p>
+
+          <div class="heroActions">
+            <button class="btn btn-primary" id="openBookingHero">Book Free Trial</button>
+            <a class="btn btn-ghost" href="#programs">Explore Programs</a>
+          </div>
+
+          <div class="trustRow">
+            <span class="pill">✅ Booking system</span>
+            <span class="pill">✅ WhatsApp confirmation</span>
+            <span class="pill">✅ Premium UI + animations</span>
+          </div>
+        </div>
+
+        <div class="card side reveal">
+          <div class="sideTop">
+            <div class="badge">Open 6AM – 11PM • 7 Days</div>
+          </div>
+
+          <div class="sideStats">
+            <div class="stat">
+              <div class="num" data-count="1200">0</div>
+              <div class="lbl">Members Trained</div>
+            </div>
+            <div class="stat">
+              <div class="num" data-count="42">0</div>
+              <div class="lbl">Programs</div>
+            </div>
+            <div class="stat">
+              <div class="num" data-count="4.9">0</div>
+              <div class="lbl">Avg Rating</div>
+            </div>
+          </div>
+
+          <div class="panel" style="border-radius:18px;">
+            <div style="font-weight:1000; margin-bottom:6px;">Today’s Offer</div>
+            <div class="miniNote">Free trial + body assessment + workout plan PDF.</div>
+            <div style="height:10px"></div>
+            <button class="btn btn-primary" id="openBookingSide" style="width:100%; justify-content:center;">Claim Free Trial</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRAMS -->
+  <section id="programs">
+    <div class="container">
+      <div class="sectionHead">
+        <div>
+          <h2 class="reveal">Programs built for real results</h2>
+          <p class="reveal">Choose a path — we handle the plan, form, and consistency.</p>
+        </div>
+        <a class="btn btn-ghost reveal" href="#pricing">See Pricing</a>
+      </div>
+
+      <div class="grid3">
+        <div class="feature reveal">
+          <div class="ic">🏋️</div>
+          <h3>Strength & Hypertrophy</h3>
+          <p>Progressive overload, perfect form, measurable weekly targets.</p>
+        </div>
+        <div class="feature reveal">
+          <div class="ic">🔥</div>
+          <h3>Fat Loss Accelerator</h3>
+          <p>Cardio + lifting + diet guidance. Sustainable, not extreme.</p>
+        </div>
+        <div class="feature reveal">
+          <div class="ic">⚡</div>
+          <h3>Sports Conditioning</h3>
+          <p>Speed, mobility, stamina — training like athletes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="container">
+      <div class="sectionHead">
+        <div>
+          <h2 class="reveal">Membership pricing</h2>
+          <p class="reveal">Tap any plan to book a trial / visit (no online payment).</p>
+        </div>
+        <button class="btn btn-primary reveal" id="openBookingPricing">Book Now</button>
+      </div>
+
+      <div class="pricing">
+        <div class="priceCard reveal">
+          <div class="priceTop">
+            <h3>Starter</h3>
+            <span class="tag" style="background:rgba(255,255,255,.05); border-color:var(--line); color:var(--muted)">Beginners</span>
+          </div>
+          <div class="price">₹1,499 <span class="per">/ month</span></div>
+          <ul>
+            <li>Full gym access</li>
+            <li>Weekly check-in</li>
+            <li>Basic diet tips</li>
+          </ul>
+          <button class="btn btn-ghost" onclick="prefillPlan('Starter')">Book Visit</button>
+        </div>
+
+        <div class="priceCard featured reveal">
+          <div class="priceTop">
+            <h3>Pro</h3>
+            <span class="tag">Most popular</span>
+          </div>
+          <div class="price">₹3,999 <span class="per">/ 3 months</span></div>
+          <ul>
+            <li>Form correction sessions</li>
+            <li>Transformation tracking</li>
+            <li>Priority support</li>
+          </ul>
+          <button class="btn btn-primary" onclick="prefillPlan('Pro')">Book Visit</button>
+        </div>
+
+        <div class="priceCard reveal">
+          <div class="priceTop">
+            <h3>Elite</h3>
+            <span class="tag" style="background:rgba(255,255,255,.05); border-color:var(--line); color:var(--muted)">Serious</span>
+          </div>
+          <div class="price">₹11,999 <span class="per">/ year</span></div>
+          <ul>
+            <li>Priority hours</li>
+            <li>Monthly body assessment</li>
+            <li>VIP trainer slot</li>
+          </ul>
+          <button class="btn btn-ghost" onclick="prefillPlan('Elite')">Book Visit</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAINERS -->
+  <section id="trainers">
+    <div class="container">
+      <div class="sectionHead
